@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Home Dashboard</title>
+
+<style>
+body{
+    background:#0f172a;
+    color:white;
+    font-family:Segoe UI,sans-serif;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:20px;
+}
+
+.card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:20px;
+}
+
+.rooms{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.room{
+    height:180px;
+    background:#334155;
+    border-radius:15px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:24px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.room.active{
+    background:#fbbf24;
+    color:black;
+}
+
+.buttons{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+button{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.onbtn{
+    background:#22c55e;
+}
+
+.offbtn{
+    background:#ef4444;
+}
+
+.control{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#334155;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+.switch{
+    width:22px;
+    height:22px;
+}
+</style>
+</head>
+<body>
+
+<h1>🏠 Smart Home</h1>
+
+<div class="container">
+
+<div class="card">
+<h2>ผังบ้าน</h2>
+
+<div class="rooms">
+<div class="room" id="room1">ระเบียง</div>
+<div class="room" id="room2">ห้องนอน</div>
+<div class="room" id="room3">ห้องนั่งเล่น</div>
+<div class="room" id="room4">ห้องครัว</div>
+</div>
+
+</div>
+
+<div>
+
+<div class="card">
+
+<div class="buttons">
+<button class="onbtn" onclick="allOn()">เปิดทั้งหมด</button>
+<button class="offbtn" onclick="allOff()">ปิดทั้งหมด</button>
+</div>
+
+<div class="control">
+<span>ระเบียง</span>
+<input type="checkbox" id="sw1" class="switch">
+</div>
+
+<div class="control">
+<span>ห้องนอน</span>
+<input type="checkbox" id="sw2" class="switch">
+</div>
+
+<div class="control">
+<span>ห้องนั่งเล่น</span>
+<input type="checkbox" id="sw3" class="switch">
+</div>
+
+<div class="control">
+<span>ห้องครัว</span>
+<input type="checkbox" id="sw4" class="switch">
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const mapping = {
+    sw1:"room1",
+    sw2:"room2",
+    sw3:"room3",
+    sw4:"room4"
+};
+
+Object.keys(mapping).forEach(id=>{
+
+    const sw=document.getElementById(id);
+
+    sw.addEventListener("change",()=>{
+
+        const room=document.getElementById(mapping[id]);
+
+        if(sw.checked){
+            room.classList.add("active");
+        }else{
+            room.classList.remove("active");
+        }
+
+    });
+
+});
+
+function allOn(){
+
+    Object.keys(mapping).forEach(id=>{
+
+        document.getElementById(id).checked=true;
+        document.getElementById(mapping[id]).classList.add("active");
+
+    });
+
+}
+
+function allOff(){
+
+    Object.keys(mapping).forEach(id=>{
+
+        document.getElementById(id).checked=false;
+        document.getElementById(mapping[id]).classList.remove("active");
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
